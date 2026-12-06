@@ -58,7 +58,7 @@ public class FairShareClaimer {
     }
 
     @Transactional
-    public List<ClaimedWork> claim() {
+    public synchronized List<ClaimedWork> claim() {
         Instant now = clock.instant();
         List<UUID> due = new ArrayList<>(notifications.findTenantsWithDueWork(now));
         if (due.isEmpty()) {
